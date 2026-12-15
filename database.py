@@ -24,9 +24,28 @@ def initialize_database():
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
+            full_name TEXT,
             username TEXT UNIQUE NOT NULL,
+            email TEXT,
             password TEXT NOT NULL
         )
+    """)
+
+    user_columns = [
+        row["name"]
+        for row in cursor.execute("PRAGMA table_info(users)").fetchall()
+    ]
+
+    if "full_name" not in user_columns:
+        cursor.execute("ALTER TABLE users ADD COLUMN full_name TEXT")
+
+    if "email" not in user_columns:
+        cursor.execute("ALTER TABLE users ADD COLUMN email TEXT")
+
+    cursor.execute("""
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_users_email
+        ON users(email COLLATE NOCASE)
+        WHERE email IS NOT NULL AND email != ''
     """)
 
     # System state table
@@ -39,6 +58,23 @@ def initialize_database():
             updated_at TEXT,
             last_simulated_at TEXT
         )
+    """)
+
+    user_columns = [
+        row["name"]
+        for row in cursor.execute("PRAGMA table_info(users)").fetchall()
+    ]
+
+    if "full_name" not in user_columns:
+        cursor.execute("ALTER TABLE users ADD COLUMN full_name TEXT")
+
+    if "email" not in user_columns:
+        cursor.execute("ALTER TABLE users ADD COLUMN email TEXT")
+
+    cursor.execute("""
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_users_email
+        ON users(email COLLATE NOCASE)
+        WHERE email IS NOT NULL AND email != ''
     """)
 
     # Add simulation timestamp to existing database if missing
@@ -142,8 +178,9 @@ def verify_user(username, password):
     conn = get_connection()
 
     user = conn.execute("""
-        SELECT * FROM users WHERE username = ?
-    """, (username,)).fetchone()
+    SELECT * FROM users
+    WHERE username = ? COLLATE NOCASE
+""", (username,)).fetchone()
 
     conn.close()
 
@@ -151,3 +188,31 @@ def verify_user(username, password):
         return user["id"], user["username"]
 
     return None
+def create_user(full_name, username, email, password):
+    conn = get_connection()
+
+    try:
+        existing_user = conn.execute("""
+            SELECT id FROM users
+            WHERE username = ? COLLATE NOCASE
+               OR email = ? COLLATE NOCASE
+        """, (username, email)).fetchone()
+
+        if existing_user:
+            return False
+
+        hashed_password = generate_password_hash(password)
+
+        conn.execute("""
+            INSERT INTO users (full_name, username, email, password)
+            VALUES (?, ?, ?, ?)
+        """, (full_name, username, email, hashed_password))
+
+        conn.commit()
+        return True
+
+    except sqlite3.IntegrityError:
+        return False
+
+    finally:
+        conn.close()
