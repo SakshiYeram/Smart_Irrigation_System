@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | AquaSense</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="login-body">
+
+    <div class="login-container">
+
+        <div class="login-left">
+
+           <div class="brand">
+         <span class="brand-logo">
+        <i data-lucide="droplets"></i>
+          </span>
+            <h2>AquaSense</h2>
+             </div>
+            <div class="welcome-content">
+                <span class="welcome-tag">INTELLIGENT PLANT CARE</span>
+
+                <h1>Welcome to<br>AquaSense</h1>
+
+                <p>
+                    Intelligent Plant Monitoring & Irrigation System.
+                    Monitor soil moisture, manage irrigation
+                    and maintain healthy plant growth
+                    through smart water management.
+                </p>
+            </div>
+
+            <div class="login-footer">
+                AquaSense © 2026
+            </div>
+
+        </div>
+
+
+        <div class="login-right">
+
+            <div class="login-form-container">
+
+                <div class="form-icon">🌿</div>
+
+                <h2>Welcome Back!</h2>
+
+                <p class="form-subtitle">
+                    Please login to access your dashboard.
+                </p>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert {{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <form method="POST" action="{{ url_for('login') }}">
+
+                    <label for="username">Username</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        required
+                        autocomplete="username"
+                    >
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                        autocomplete="current-password"
+                    >
+
+                    <button type="submit" class="login-button">
+                        Login to Dashboard →
+                    </button>
+
+                </form>
+
+                <p class="secure-text">
+                    🔒 Secure Administrator Login
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>

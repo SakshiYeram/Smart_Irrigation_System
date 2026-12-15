@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | AquaSense</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+           <span class="brand-logo">
+          <i data-lucide="droplets"></i>
+          </span>
+          <h2>AquaSense</h2>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('dashboard') }}" class="nav-item active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('monitoring') }}" class="nav-item">
+                <span>◉</span> Moisture Monitoring
+            </a>
+
+            <a href="{{ url_for('irrigation') }}" class="nav-item">
+                <span>💧</span> Irrigation Control
+            </a>
+
+            <a href="{{ url_for('history') }}" class="nav-item">
+                <span>▤</span> History & Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Logged in as</p>
+            <strong>{{ username }}</strong>
+
+            <a href="{{ url_for('logout') }}" class="logout-link">
+                ↪ Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back, {{ username }}!</p>
+            </div>
+
+            <div class="system-badge">
+                <span class="online-dot"></span>
+                System Active
+            </div>
+
+        </header>
+
+
+        <!-- OVERVIEW CARDS -->
+        <section class="overview-section">
+
+            <div class="overview-card">
+                <div class="card-icon green-icon">💧</div>
+                <p>Soil Moisture</p>
+                <h2 id="dashboard-moisture">--%</h2>
+                <span>Current moisture level</span>
+            </div>
+
+            <div class="overview-card">
+                <div class="card-icon blue-icon">🚿</div>
+                <p>Irrigation Status</p>
+                <h2 id="dashboard-pump">--</h2>
+                <span id="dashboard-mode">Loading status...</span>
+            </div>
+
+            <div class="overview-card">
+                <div class="card-icon orange-icon">🎯</div>
+                <p>Required Moisture</p>
+                <h2 id="dashboard-range">40–60%</h2>
+                <span>Defined moisture range</span>
+            </div>
+
+            <div class="overview-card">
+                <div class="card-icon purple-icon">🌱</div>
+                <p>Monitored Plants</p>
+                <h2>01</h2>
+                <span>Green Unit 01</span>
+            </div>
+
+        </section>
+
+
+        <!-- PLANT INFORMATION -->
+        <section class="plant-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Plant Monitoring</h2>
+                    <p>Current plant health and moisture information</p>
+                </div>
+
+                <span class="sample-badge">Simulated Data</span>
+            </div>
+
+
+            <div class="plant-details">
+
+                <div class="plant-image">
+                    🌱
+                </div>
+
+                <div class="plant-info">
+
+                    <h2>Green Unit 01</h2>
+                    <p>Plant ID: AQUA001</p>
+
+                    <div class="moisture-display">
+                        <h3 id="plant-moisture">--%</h3>
+                        <span>Current Soil Moisture</span>
+                    </div>
+
+                    <div class="moisture-track">
+                        <div class="moisture-fill"
+                             id="moisture-fill"
+                             style="width: 0%;">
+                        </div>
+                    </div>
+
+                    <div class="range-info">
+                        <span id="minimum-range">Minimum: 40%</span>
+                        <span id="maximum-range">Maximum: 60%</span>
+                    </div>
+
+                </div>
+
+
+                <div class="plant-status">
+
+                    <h3>Irrigation Status</h3>
+
+                    <div class="pump-indicator">
+                        <span class="pump-dot" id="pump-dot"></span>
+                        <span id="pump-label">Loading...</span>
+                    </div>
+
+                    <p id="pump-message">
+                        Fetching current system status...
+                    </p>
+
+                    <span class="irrigation-message" id="irrigation-message">
+                        Please wait...
+                    </span>
+
+                    <p id="last-updated" style="font-size: 12px; margin-top: 15px;">
+                        Last updated: --
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SYSTEM INFORMATION -->
+        <section class="info-section">
+
+            <div class="info-card">
+                <h3>Automatic Irrigation</h3>
+
+                <p>
+                    AquaSense monitors soil moisture levels
+                    and automatically controls irrigation
+                    to maintain the required moisture range.
+                </p>
+
+                <a href="{{ url_for('irrigation') }}">
+                    View Irrigation Control →
+                </a>
+            </div>
+
+            <div class="info-card">
+                <h3>Moisture Monitoring</h3>
+
+                <p>
+                    Monitor moisture readings and
+                    maintain suitable soil conditions
+                    for healthy plant growth.
+                </p>
+
+                <a href="{{ url_for('monitoring') }}">
+                    View Monitoring →
+                </a>
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            AquaSense | Intelligent Plant Monitoring & Irrigation System © 2026
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>

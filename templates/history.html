@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History & Reports | AquaSense</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+          <span class="brand-logo">
+          <i data-lucide="droplets"></i>
+          </span>
+          <h2>AquaSense</h2>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}" class="nav-item">▦ Dashboard</a>
+            <a href="{{ url_for('monitoring') }}" class="nav-item">◉ Moisture Monitoring</a>
+            <a href="{{ url_for('irrigation') }}" class="nav-item">💧 Irrigation Control</a>
+            <a href="{{ url_for('history') }}" class="nav-item active">▤ History & Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Logged in as</p>
+            <strong>{{ session.get("username", "admin") }}</strong>
+            <a href="{{ url_for('logout') }}" class="logout-link">↪ Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>History & Reports</h1>
+                <p>Review moisture readings and irrigation activities.</p>
+            </div>
+
+            <div class="system-badge">
+                <span class="online-dot"></span> System Online
+            </div>
+        </header>
+
+        <section class="overview-section history-summary">
+
+            <div class="overview-card">
+                <div class="card-icon green-icon">📊</div>
+                <p>Total Moisture Records</p>
+                <h2>{{ readings|length }}</h2>
+                <span>Stored readings shown below</span>
+            </div>
+
+            <div class="overview-card">
+                <div class="card-icon blue-icon">💧</div>
+                <p>Irrigation Activities</p>
+                <h2>{{ logs|length }}</h2>
+                <span>Recorded pump status changes</span>
+            </div>
+
+            <div class="overview-card">
+                <div class="card-icon orange-icon">🌹</div>
+                <p>Monitored Plant</p>
+                <h2>01</h2>
+                <span>Green Unit 01</span>
+            </div>
+
+        </section>
+
+        <section class="plant-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Moisture History</h2>
+                    <p>View soil moisture readings by date.</p>
+                </div>
+
+                <button type="button" onclick="downloadReport('moisture')">
+                    ⬇ Download Moisture Report
+                </button>
+            </div>
+
+            <div class="filter-controls">
+                <div>
+                    <label for="startDate">From Date</label>
+                    <input type="date" id="startDate">
+                </div>
+
+                <div>
+                    <label for="endDate">To Date</label>
+                    <input type="date" id="endDate">
+                </div>
+
+                <button type="button" onclick="filterHistory()">Apply Filter</button>
+                <button type="button" class="reset-filter" onclick="resetHistory()">Reset</button>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="historyChart"></canvas>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Sr. No.</th>
+                            <th>Moisture Level</th>
+                            <th>Date & Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="readingTable">
+                        {% for item in readings %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ "%.1f"|format(item["moisture"]) }}%</td>
+                            <td>{{ item["recorded_at"] }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="3">No moisture records found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="plant-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Irrigation Activity History</h2>
+                    <p>Records of pump activation and deactivation.</p>
+                </div>
+
+                <button type="button" onclick="downloadReport('irrigation')">
+                    ⬇ Download Irrigation Report
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Sr. No.</th>
+                            <th>Pump Status</th>
+                            <th>Control Mode</th>
+                            <th>Date & Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in logs %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+
+                            <td>
+                                {% if item["status"] == "ON" %}
+                                    <span class="table-status status-active">ON</span>
+                                {% else %}
+                                    <span class="table-status status-inactive">OFF</span>
+                                {% endif %}
+                            </td>
+
+                            <td>{{ item["mode"] }}</td>
+                            <td>{{ item["recorded_at"] }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4">No irrigation activities found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+
+<script>
+    function downloadReport(type) {
+
+        const startDate = document.getElementById("startDate").value;
+        const endDate = document.getElementById("endDate").value;
+
+        const params = new URLSearchParams();
+
+        if (startDate) {
+            params.append("start", startDate);
+        }
+
+        if (endDate) {
+            params.append("end", endDate);
+        }
+
+        const queryString = params.toString();
+        let url = "";
+
+        if (type === "moisture") {
+            url = "{{ url_for('export_moisture') }}";
+        } else if (type === "irrigation") {
+            url = "{{ url_for('export_irrigation') }}";
+        }
+
+        if (queryString) {
+            url += "?" + queryString;
+        }
+
+        window.location.href = url;
+    }
+</script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Moisture Monitoring | AquaSense</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+             <span class="brand-logo">
+          <i data-lucide="droplets"></i>
+          </span>
+          <h2>AquaSense</h2>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}" class="nav-item">▦ Dashboard</a>
+            <a href="{{ url_for('monitoring') }}" class="nav-item active">◉ Moisture Monitoring</a>
+            <a href="{{ url_for('irrigation') }}" class="nav-item">💧 Irrigation Control</a>
+            <a href="{{ url_for('history') }}" class="nav-item">▤ History & Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Logged in as</p>
+            <strong>{{ session.get("username", "admin") }}</strong>
+            <a href="{{ url_for('logout') }}" class="logout-link">↪ Logout</a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Moisture Monitoring</h1>
+                <p>Monitor soil moisture levels of Green Unit 01.</p>
+            </div>
+
+            <div class="system-badge">
+                <span class="online-dot"></span> System Online
+            </div>
+
+        </header>
+
+
+        <!-- PLANT MOISTURE INFORMATION -->
+        <section class="plant-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>🌱 Green Unit 01</h2>
+                    <p>Plant ID: AQUA001 | Soil moisture monitoring</p>
+                </div>
+
+                <span class="sample-badge">Simulated Data</span>
+
+            </div>
+
+
+            <div class="monitor-grid">
+
+                <div class="monitor-reading">
+
+                    <p>Current Moisture Level</p>
+
+                    <h2 id="moistureValue">--%</h2>
+
+                    <div class="large-moisture-track">
+                        <div id="moistureBar" class="large-moisture-fill"></div>
+                    </div>
+
+                    <p id="moistureMessage">Loading moisture data...</p>
+
+                </div>
+
+
+                <div class="monitor-reading">
+
+                    <p>Required Moisture Range</p>
+
+                    <h2>40–60%</h2>
+
+                    <p class="muted-text">
+                        Minimum: 40% | Maximum: 60%
+                    </p>
+
+                    <div class="range-scale">
+                        <span>0%</span>
+                        <span>40%</span>
+                        <span>60%</span>
+                        <span>100%</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MOISTURE TREND -->
+        <section class="plant-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Moisture Trend</h2>
+                    <p>Recent soil moisture readings for Green Unit 01</p>
+                </div>
+
+                <span class="live-tag">● LIVE</span>
+
+            </div>
+
+            <div class="chart-container">
+                <canvas id="moistureChart"></canvas>
+            </div>
+
+        </section>
+
+
+        <!-- MOISTURE INTERPRETATION -->
+        <section class="plant-section">
+
+            <h2>Moisture Interpretation</h2>
+
+            <div class="interpretation-grid">
+
+                <div class="interpretation-item">
+
+                    <span class="level-dot dry"></span>
+
+                    <div>
+                        <strong>Low Moisture</strong>
+                        <p>Below 40% – Irrigation required.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="interpretation-item">
+
+                    <span class="level-dot normal"></span>
+
+                    <div>
+                        <strong>Required Range</strong>
+                        <p>40–60% – Desired moisture range.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="interpretation-item">
+
+                    <span class="level-dot wet"></span>
+
+                    <div>
+                        <strong>High Moisture</strong>
+                        <p>Above 60% – Irrigation stopped.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="muted-text" id="lastUpdated">
+                Waiting for update...
+            </p>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            AquaSense | Intelligent Plant Monitoring & Irrigation System © 2026
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/monitoring.js') }}"></script>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>

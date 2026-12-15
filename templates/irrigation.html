@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irrigation Control | AquaSense</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-logo">
+          <i data-lucide="droplets"></i>
+          </span>
+          <h2>AquaSense</h2>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}" class="nav-item">▦ Dashboard</a>
+            <a href="{{ url_for('monitoring') }}" class="nav-item">◉ Moisture Monitoring</a>
+            <a href="{{ url_for('irrigation') }}" class="nav-item active">💧 Irrigation Control</a>
+            <a href="{{ url_for('history') }}" class="nav-item">▤ History & Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Logged in as</p>
+            <strong>admin</strong>
+            <a href="{{ url_for('logout') }}" class="logout-link">↪ Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Irrigation Control</h1>
+                <p>Manage water supply for Green Unit 01.</p>
+            </div>
+
+            <div class="system-badge">
+                <span class="online-dot"></span> System Online
+            </div>
+        </header>
+
+        <section class="plant-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>🌱 Green Unit 01</h2>
+                    <p>Automatic and manual irrigation management</p>
+                </div>
+                <span class="sample-badge">Simulated Pump</span>
+            </div>
+
+            <div class="irrigation-main">
+
+                <div class="pump-circle" id="pumpCircle">
+                    <span>💧</span>
+                    <h2 id="pumpStatus">ON</h2>
+                    <p>Water Pump</p>
+                </div>
+
+                <div class="pump-information">
+                    <p>Current Soil Moisture</p>
+                    <h2 id="currentMoisture">--%</h2>
+
+                    <p>Required Moisture Range</p>
+                    <strong>40% – 60%</strong>
+
+                    <div class="status-description" id="pumpMessage">
+                        Loading irrigation status...
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="plant-section">
+
+            <h2>Control Settings</h2>
+            <p class="muted-text">
+                Select how you want to control irrigation.
+            </p>
+
+            <div class="mode-grid">
+
+                <button class="mode-card" id="autoButton"
+                        onclick="setMode('auto')">
+                    <span>⚙️</span>
+                    <strong>Automatic Mode</strong>
+                    <p>System controls irrigation according to soil moisture.</p>
+                </button>
+
+                <button class="mode-card" id="manualButton"
+                        onclick="setMode('manual')">
+                    <span>🖐️</span>
+                    <strong>Manual Mode</strong>
+                    <p>Control the pump yourself using the buttons below.</p>
+                </button>
+
+            </div>
+
+            <div class="manual-controls">
+                <h3>Manual Pump Control</h3>
+
+                <p class="muted-text" id="manualHint">
+                    Switch to Manual Mode to enable these controls.
+                </p>
+
+                <div class="control-buttons">
+                    <button class="pump-on-button"
+                            id="onButton"
+                            onclick="controlPump('on')"
+                            disabled>
+                        💧 Turn Pump ON
+                    </button>
+
+                    <button class="pump-off-button"
+                            id="offButton"
+                            onclick="controlPump('off')"
+                            disabled>
+                        Stop Pump
+                    </button>
+                </div>
+            </div>
+
+            <p id="controlMessage" class="control-message"></p>
+
+        </section>
+
+        <section class="plant-section">
+            <h2>Automatic Irrigation Logic</h2>
+
+            <div class="logic-steps">
+                <div class="logic-step">
+                    <span>01</span>
+                    <div>
+                        <strong>Monitor Moisture</strong>
+                        <p>Continuously check the soil moisture level.</p>
+                    </div>
+                </div>
+
+                <div class="logic-step">
+                    <span>02</span>
+                    <div>
+                        <strong>Start Irrigation</strong>
+                        <p>When moisture drops below 40%, turn the pump ON.</p>
+                    </div>
+                </div>
+
+                <div class="logic-step">
+                    <span>03</span>
+                    <div>
+                        <strong>Stop Irrigation</strong>
+                        <p>When moisture reaches 60%, turn the pump OFF.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            AquaSense | Intelligent Plant Monitoring & Irrigation System © 2026
+        </footer>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>
