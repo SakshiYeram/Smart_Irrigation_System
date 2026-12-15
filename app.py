@@ -1,4 +1,4 @@
-
+import re
 from flask import (
     Flask, render_template, request,
     redirect, url_for, session, flash, jsonify, Response
@@ -8,7 +8,7 @@ from datetime import datetime
 import csv
 import io
 
-from database import initialize_database, get_connection, verify_user
+from database import initialize_database, get_connection, verify_user, create_user
 
 app = Flask(__name__)
 app.secret_key = "smart_irrigation_demo_secret_key"
@@ -63,7 +63,59 @@ def login():
 
     return render_template("login.html")
 
+@app.route("/signup", methods=["GET", "POST"])
+def signup():
 
+    if "user_id" in session:
+        return redirect(url_for("dashboard"))
+
+    if request.method == "POST":
+
+        full_name = request.form.get("full_name", "").strip()
+        username = request.form.get("username", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+        confirm_password = request.form.get("confirm_password", "")
+
+        if not all([full_name, username, email, password, confirm_password]):
+            flash("All fields are required.", "error")
+            return render_template("signup.html")
+
+        if len(full_name) > 100:
+            flash("Full name must not exceed 100 characters.", "error")
+            return render_template("signup.html")
+
+        if len(username) < 3 or len(username) > 30:
+            flash("Username must contain 3 to 30 characters.", "error")
+            return render_template("signup.html")
+
+        if not username.replace("_", "").isalnum():
+            flash("Username can contain only letters, numbers and underscores.", "error")
+            return render_template("signup.html")
+
+        if len(email) > 254 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+            flash("Please enter a valid email address.", "error")
+            return render_template("signup.html")
+
+        if len(password) < 8:
+            flash("Password must contain at least 8 characters.", "error")
+            return render_template("signup.html")
+
+        if len(password) > 128:
+            flash("Password must not exceed 128 characters.", "error")
+            return render_template("signup.html")
+
+        if password != confirm_password:
+            flash("Passwords do not match.", "error")
+            return render_template("signup.html")
+
+        if create_user(full_name, username, email, password):
+            flash("Account created successfully. Please login.", "success")
+            return redirect(url_for("login"))
+
+        flash("Username or email is already registered.", "error")
+
+    return render_template("signup.html")
 # ---------------- DASHBOARD ----------------
 
 @app.route("/dashboard")
