@@ -1663,3 +1663,68 @@ input:focus-visible {
     height: 27px;
     stroke-width: 2;
 }
+
+.signup-container {
+    min-height: 760px;
+}
+
+.signup-form-container {
+    max-width: 390px;
+    padding: 15px 0;
+}
+
+.signup-form-container h2 {
+    margin-bottom: 8px;
+}
+
+.signup-form-container .form-subtitle {
+    margin-bottom: 22px;
+}
+
+.signup-form-container label {
+    margin-bottom: 7px;
+}
+
+.signup-form-container input {
+    margin-bottom: 14px;
+}
+
+.signup-form-container .login-button {
+    margin-top: 8px;
+}
+
+.signup-login-link {
+    text-align: center;
+    margin-top: 22px;
+    color: #777;
+    font-size: 13px;
+}
+
+.signup-login-link a,
+.login-signup-link a {
+    color: #176b45;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.signup-login-link a:hover,
+.login-signup-link a:hover {
+    text-decoration: underline;
+}
+
+.login-signup-link {
+    text-align: center;
+    margin-top: 22px;
+    color: #777;
+    font-size: 13px;
+}
+
+@media (max-width: 750px) {
+    .signup-container {
+        min-height: auto;
+    }
+
+    .signup-form-container {
+        padding: 10px 0;
+    }
+}
