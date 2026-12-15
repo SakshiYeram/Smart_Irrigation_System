@@ -1663,68 +1663,99 @@ input:focus-visible {
     height: 27px;
     stroke-width: 2;
 }
+/* SIGNUP PAGE */
+
+.signup-body {
+    height: 100dvh;
+    min-height: 100dvh;
+    padding: 12px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
 
 .signup-container {
-    min-height: 760px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    box-sizing: border-box;
+}
+
+.signup-container .login-left {
+    padding: 25px 35px;
+}
+
+.signup-container .login-right {
+    padding: 12px 25px;
 }
 
 .signup-form-container {
+    width: 100%;
     max-width: 390px;
-    padding: 15px 0;
+    padding: 0;
 }
 
-.signup-form-container h2 {
-    margin-bottom: 8px;
-}
-
-.signup-form-container .form-subtitle {
-    margin-bottom: 22px;
-}
-
-.signup-form-container label {
+.signup-form-container .form-icon {
+    width: 42px;
+    height: 42px;
     margin-bottom: 7px;
 }
 
+.signup-form-container h2 {
+    font-size: 25px;
+    margin-bottom: 4px;
+}
+
+.signup-form-container .form-subtitle {
+    margin-bottom: 10px;
+}
+
+.signup-form-container label {
+    margin-bottom: 4px;
+    font-size: 13px;
+}
+
 .signup-form-container input {
-    margin-bottom: 14px;
+    padding: 9px 12px;
+    margin-bottom: 8px;
 }
 
 .signup-form-container .login-button {
-    margin-top: 8px;
+    padding: 11px;
+    margin-top: 3px;
 }
 
 .signup-login-link {
     text-align: center;
-    margin-top: 22px;
-    color: #777;
-    font-size: 13px;
-}
-
-.signup-login-link a,
-.login-signup-link a {
-    color: #176b45;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.signup-login-link a:hover,
-.login-signup-link a:hover {
-    text-decoration: underline;
-}
-
-.login-signup-link {
-    text-align: center;
-    margin-top: 22px;
-    color: #777;
+    margin-top: 10px;
     font-size: 13px;
 }
 
 @media (max-width: 750px) {
-    .signup-container {
-        min-height: auto;
+    .signup-body {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+        padding: 12px;
     }
 
-    .signup-form-container {
-        padding: 10px 0;
+    .signup-container {
+        height: auto;
+        min-height: 0;
     }
+
+    .signup-container .login-left {
+        min-height: 200px;
+        padding: 25px;
+    }
+
+    .signup-container .login-right {
+        padding: 25px 20px;
+    }
+}
+.login-signup-link {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin: 15px auto 0;
 }
