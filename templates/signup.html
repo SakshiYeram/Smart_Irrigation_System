@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | AquaSense</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="login-body">
+
+    <div class="login-container signup-container">
+
+        <div class="login-left">
+
+            <div class="brand">
+                <span class="brand-logo">
+                    <i data-lucide="droplets"></i>
+                </span>
+                <h2>AquaSense</h2>
+            </div>
+
+            <div class="welcome-content">
+                <span class="welcome-tag">INTELLIGENT PLANT CARE</span>
+
+                <h1>Grow Smarter<br>with AquaSense</h1>
+
+                <p>
+                    Create your account and experience intelligent
+                    plant monitoring, smart irrigation and efficient
+                    water management.
+                </p>
+            </div>
+
+            <div class="login-footer">
+                AquaSense © 2026
+            </div>
+
+        </div>
+
+        <div class="login-right">
+
+            <div class="login-form-container signup-form-container">
+
+                <div class="form-icon">🌱</div>
+
+                <h2>Create Account</h2>
+
+                <p class="form-subtitle">
+                    Sign up to get started with AquaSense.
+                </p>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert {{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <form method="POST" action="{{ url_for('signup') }}">
+
+                    <label for="full_name">Full Name</label>
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        placeholder="Enter your full name"
+                        maxlength="100"
+                        autocomplete="name"
+                        required
+                    >
+
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Choose a username"
+                        minlength="3"
+                        maxlength="30"
+                        pattern="[A-Za-z0-9_]+"
+                        autocomplete="username"
+                        required
+                    >
+
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        maxlength="254"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        minlength="8"
+                        maxlength="128"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <label for="confirm_password">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirm_password"
+                        name="confirm_password"
+                        placeholder="Re-enter your password"
+                        minlength="8"
+                        maxlength="128"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <button type="submit" class="login-button">
+                        Create Account →
+                    </button>
+
+                </form>
+
+                <p class="signup-login-link">
+                    Already have an account?
+                    <a href="{{ url_for('login') }}">Login</a>
+                </p>
+
+                <p class="secure-text">
+                    🔒 Your account details are securely stored.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>
